@@ -18,7 +18,7 @@ public class AuthInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
-        if ("OPTIONS".equalsIgnoreCase(request.getMethod()) || request.getRequestURI().equals("/api/auth/login") || request.getRequestURI().equals("/api/auth/register")) return true;
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod()) || request.getRequestURI().equals("/api/health") || request.getRequestURI().equals("/api/auth/login") || request.getRequestURI().equals("/api/auth/register")) return true;
         String header = request.getHeader("Authorization");
         String email = header != null && header.startsWith("Bearer ") ? tokens.readEmail(header.substring(7)) : null;
         UserAccount user = email == null ? null : users.findByEmailIgnoreCase(email).orElse(null);
